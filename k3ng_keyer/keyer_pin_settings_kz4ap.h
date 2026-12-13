@@ -14,9 +14,8 @@
 #define tx_key_line_4 0
 #define tx_key_line_5 0
 #define tx_key_line_6 0
-//#define sidetone_line 31        // connect a speaker for sidetone, uses external twin-T oscillator
 #define sidetone_line 12        // connect a speaker for sidetone, uses PWM
-#define potentiometer A0        // Speed potentiometer (0 to 5 V) Use pot from 1k to 10k // not in use
+#define potentiometer A0        // Speed potentiometer (0 to 5 V) Use pot from 1k to 10k  // not used on the KZ4AP board
 #define ptt_tx_1 22              // PTT ("push to talk") lines
 #define ptt_tx_2 11              //   Can be used for keying fox transmitter, T/R switch, or keying slow boatanchors
 #define ptt_tx_3 0              //   These are optional - set to 0 if unused
@@ -40,14 +39,14 @@ FEATURE_SIDETONE_SWITCH
   Arduino pin is assigned by SIDETONE_SWITCH 
 */
 
-#ifdef FEATURE_SIDETONE_SWITCH // not  used
-  #define SIDETONE_SWITCH 8
+#ifdef FEATURE_SIDETONE_SWITCH // not used on the KZ4AP board
+  #define SIDETONE_SWITCH 26
 #endif //FEATURE_SIDETONE_SWITCH
 
 
 //lcd pins
-#if defined(FEATURE_LCD_4BIT) || defined(FEATURE_LCD_8BIT) || defined(FEATURE_LCD_HD44780_PINIO) // not used
-  #define lcd_rs 38
+#if defined(FEATURE_LCD_4BIT) || defined(FEATURE_LCD_8BIT) || defined(FEATURE_LCD_HD44780_PINIO) // not used on the KZ4AP board
+  #define lcd_rs 31
   #define lcd_enable 32  // pin 10 is used by Ethernet shield and will conflict with that
   #define lcd_d4 33
   #define lcd_d5 35
@@ -55,20 +54,20 @@ FEATURE_SIDETONE_SWITCH
   #define lcd_d7 39
 #endif //FEATURE_LCD_4BIT || defined(FEATURE_LCD_8BIT)
 
-#if defined(FEATURE_LCD_8BIT) // addition four data lines for 8 bit LCD control // not used
-  #define lcd_d0 20
-  #define lcd_d1 21
-  #define lcd_d2 22
-  #define lcd_d3 23
+#if defined(FEATURE_LCD_8BIT) // addition four data lines for 8 bit LCD control // not used on the KZ4AP board
+  #define lcd_d0 28
+  #define lcd_d1 30
+  #define lcd_d2 34
+  #define lcd_d3 36
 #endif //FEATURE_LCD_4BIT || defined(FEATURE_LCD_8BIT)
 
-#ifdef FEATURE_LCD1602_N07DH // not used
-  #define lcd_rs 8
-  #define lcd_enable 9
-  #define lcd_d4 4
-  #define lcd_d5 5
-  #define lcd_d6 6
-  #define lcd_d7 7
+#ifdef FEATURE_LCD1602_N07DH // not used on the KZ4AP board
+  #define lcd_rs 31
+  #define lcd_enable 32
+  #define lcd_d4 33
+  #define lcd_d5 35
+  #define lcd_d6 37
+  #define lcd_d7 39
 #endif //FEATURE_LCD1602_N07DH
 
 //ps2 keyboard pins
@@ -85,7 +84,7 @@ FEATURE_SIDETONE_SWITCH
   #define OPTION_ENCODER_ENABLE_PULLUPS     // define to enable weak pullups.
 #endif //FEATURE_ROTARY_ENCODER
 
-#ifdef FEATURE_LED_RING // not used
+#ifdef FEATURE_LED_RING // not used on the KZ4AP board
   #define led_ring_sdi    A10 //2    //Data
   #define led_ring_clk    A9 //3    //Clock
   #define led_ring_le     A8 //4    //Latch
@@ -94,55 +93,55 @@ FEATURE_SIDETONE_SWITCH
 #define correct_answer_led 27
 #define wrong_answer_led 25
 
-#ifdef FEATURE_PTT_INTERLOCK // not used
+#ifdef FEATURE_PTT_INTERLOCK // not used on the KZ4AP board
   #define ptt_interlock 0  // this pin disables PTT and TX KEY
 #endif //FEATURE_PTT_INTERLOCK
 
-#ifdef FEATURE_STRAIGHT_KEY // not used
-  #define pin_straight_key 38
+#ifdef FEATURE_STRAIGHT_KEY // not used on the KZ4AP board
+  #define pin_straight_key 2
 #endif //FEATURE_STRAIGHT_KEY
 
 // FEATURE_CW_DECODER & OPTION_CW_DECODER_GOERTZEL_AUDIO_DETECTOR
 // See https://github.com/k3ng/k3ng_cw_keyer/wiki/385-Feature:-CW-Decoder for details
-#define cw_decoder_pin A3             // This is for use with external decoding hardware // not in use
+#define cw_decoder_pin A2             // This is for use with external decoding hardware  // not used on the KZ4AP board
 #define cw_decoder_audio_input_pin A0 // This is for audio detection decoding using OPTION_CW_DECODER_GOERTZEL_AUDIO_DETECTOR; this must be an analog pin!
 #define cw_decoder_indicator 23       // Output - goes HIGH when cw tone is detected by OPTION_CW_DECODER_GOERTZEL_AUDIO_DETECTOR
 
-#if defined(FEATURE_COMPETITION_COMPRESSION_DETECTION) // not in use
+#if defined(FEATURE_COMPETITION_COMPRESSION_DETECTION) // not used on the KZ4AP board
   #define compression_detection_pin 13
 #endif //FEATURE_COMPETITION_COMPRESSION_DETECTION
 
-#if defined(FEATURE_SLEEP) // not in use
+#if defined(FEATURE_SLEEP) // not used on the KZ4AP board
   #define keyer_awake 0
 #endif
 
-#if defined(FEATURE_LCD_BACKLIGHT_AUTO_DIM) // not in use
+#if defined(FEATURE_LCD_BACKLIGHT_AUTO_DIM) // not used on the KZ4AP board
   #define keyer_power_led 0   // must be a PWM-capable pin
 #endif
 
-#if defined(FEATURE_CAPACITIVE_PADDLE_PINS) // not in use
+#if defined(FEATURE_CAPACITIVE_PADDLE_PINS) // not used on the KZ4AP board
   #define capactive_paddle_pin_inhibit_pin 0     // if this pin is defined and is set high, the capacitive paddle pins will switch to normal (non-capacitive) sensing mode
 #endif
 
-#ifdef FEATURE_4x4_KEYPAD // not in use
+#ifdef FEATURE_4x4_KEYPAD // not used on the KZ4AP board
   #define Row3 43
   #define Row2 42
   #define Row1 41
   #define Row0 40
-  #define Col3 51
-  #define Col2 50
-  #define Col1 49
-  #define Col0 48
+  #define Col3 47
+  #define Col2 46
+  #define Col1 45
+  #define Col0 44
 #endif
 
-#ifdef FEATURE_3x4_KEYPAD // not in use
+#ifdef FEATURE_3x4_KEYPAD // not used on the KZ4AP board
   #define Row3 43
   #define Row2 42
   #define Row1 41
   #define Row0 40
-  #define Col2 50
-  #define Col1 49
-  #define Col0 48
+  #define Col2 46
+  #define Col1 45
+  #define Col0 44
 #endif
 
 #ifdef FEATURE_SEQUENCER
